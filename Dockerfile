@@ -16,6 +16,7 @@ WORKDIR /app
 COPY --from=build /src/target/api-regime-geral.jar app.jar
 COPY --from=build /src/calculadora/db/calculadora-pro.db calculadora/db/calculadora-pro.db
 ENV SPRING_PROFILES_ACTIVE=offline \
+    SERVER_FORWARD_HEADERS_STRATEGY=framework \
     JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
