@@ -1,10 +1,14 @@
+# Etapa 1: gera o banco SQLite e compila
 FROM eclipse-temurin:25-jdk AS build
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+ && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY . .
 RUN chmod +x mvnw && mkdir -p calculadora/db \
  && ./mvnw -B flyway:migrate -Dflyway.configFiles=./flyway/flyway-pro.conf \
  && ./mvnw -B package -DskipTests
 
+# Etapa 2: só JRE + jar + banco
 FROM eclipse-temurin:25-jre
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
  && rm -rf /var/lib/apt/lists/*
